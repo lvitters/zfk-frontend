@@ -238,10 +238,10 @@
 		{#if event.location?.trim() || event.organizer?.trim()}
 			<div class="flex w-full flex-wrap items-center gap-3 text-[clamp(1rem,3vw,1.5rem)] leading-none">
 				{#if event.organizer?.trim()}
-					<span class="bg-(--text-color) p-1 text-(--bg-color)">{event.organizer.trim()}</span>
+					<span class="border-2 border-(--text-color) px-3 py-1">&gt; {event.organizer.trim()}</span>
 				{/if}
 				{#if event.location?.trim()}
-					<span class="bg-(--text-color) p-1 text-(--bg-color)">@ {event.location.trim()}</span>
+					<span class="border-2 border-(--text-color) px-3 py-1">@ {event.location.trim()}</span>
 				{/if}
 			</div>
 		{/if}

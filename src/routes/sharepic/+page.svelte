@@ -21,7 +21,7 @@
 				time: "16 Uhr",
 				title: "La Isla Bonita",
 				subtitle: "Community Accountability – Workshop Betroffenenunterstützung",
-				location: "im House of Resources",
+				location: "@ House of Resources",
 			},
 			{
 				date: "16.01.",
@@ -227,7 +227,10 @@
 									<span class="text-4xl font-medium whitespace-pre tabular-nums">
 										{event.date}
 									</span>
-									<div class="flex flex-1 justify-end px-6">
+									<div class="flex items-center gap-6">
+										<span class="text-4xl leading-tight font-medium whitespace-pre">
+											{event.title}
+										</span>
 										{#if event.location}
 											<span
 												class="border-2 border-(--text-color) px-3 py-1 text-2xl font-medium whitespace-pre">
@@ -235,9 +238,6 @@
 											</span>
 										{/if}
 									</div>
-									<span class="text-4xl leading-tight font-medium whitespace-pre">
-										{event.title}
-									</span>
 								</div>
 								<div class="flex items-baseline justify-between gap-6">
 									<div class="flex flex-col gap-1">
