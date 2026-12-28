@@ -41,6 +41,8 @@ export const load: PageServerLoad = async ({ fetch }) => {
 					time: true,
 					slug: true,
 					endDate: true,
+					organizer: true,
+					location: true,
 					text: "page.text.toBlocks.toHtml",
 					formattedDate: "page.date.toDate('d.m.Y')",
 					formattedEndDate: "page.endDate.toDate('d.m.Y')",

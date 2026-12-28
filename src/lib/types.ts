@@ -53,6 +53,8 @@ export interface ProgrammEvent {
 	formattedDate: string;
 	formattedEndDate?: string;
 	time?: string;
+	organizer?: string;
+	location?: string;
 	text?: string;
 	title: string;
 	thumbnailUrl?: string;

@@ -233,7 +233,19 @@
 
 {#snippet expandedEventContent(event: ProgrammEvent)}
 	<!-- expanded details view for an event -->
-	<div class="expanded-event-container flex w-full flex-col gap-6 p-3 md:px-6" transition:slide>
+	<div class="expanded-event-container flex w-full flex-col gap-3 p-3 md:px-6" transition:slide>
+		<!-- location & organizer (only if present), styled like the selected year -->
+		{#if event.location?.trim() || event.organizer?.trim()}
+			<div class="flex w-full flex-wrap items-center gap-3 text-[clamp(1rem,3vw,1.5rem)] leading-none">
+				{#if event.organizer?.trim()}
+					<span class="bg-(--text-color) p-1 text-(--bg-color)">{event.organizer.trim()}</span>
+				{/if}
+				{#if event.location?.trim()}
+					<span class="bg-(--text-color) p-1 text-(--bg-color)">@ {event.location.trim()}</span>
+				{/if}
+			</div>
+		{/if}
+
 		<!-- event text -->
 		<div class="kirby-content w-full text-base leading-relaxed md:text-lg">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->

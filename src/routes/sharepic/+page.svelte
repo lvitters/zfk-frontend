@@ -4,30 +4,43 @@
 	import { dev } from "$app/environment";
 	import { onMount } from "svelte";
 
-	const programData: Record<string, { date: string; time: string; title: string; subtitle: string }[]> = {
-		November: [
+	const programData: Record<
+		string,
+		{ date: string; time: string; title: string; subtitle: string; location: string }[]
+	> = {
+		Januar: [
 			{
-				date: "06.11.",
-				time: "20 Uhr",
-				title: "BLIZZ",
-				subtitle: "Konzert",
+				date: "01.01.",
+				time: "12 Uhr",
+				title: "NEU JAHR",
+				subtitle: "6 → 7",
+				location: "",
 			},
 			{
-				date: "07.11.",
+				date: "16.01.",
+				time: "16 Uhr",
+				title: "La Isla Bonita",
+				subtitle: "Community Accountability – Workshop Betroffenenunterstützung",
+				location: "im House of Resources",
+			},
+			{
+				date: "16.01.",
 				time: "22 Uhr",
 				title: "Hotel Unfug",
 				subtitle: "Down- und Midtempo, Indie Dance",
+				location: "",
 			},
 			{
-				date: "28.11.",
-				time: "14 Uhr",
-				title: "ALF: Ambient Liberation Front",
-				subtitle: "Ambient Dungeon Vol. 1 + HDMI Clubnacht",
+				date: "30.01.",
+				time: "20:30 Uhr",
+				title: "Shut up & dance",
+				subtitle: "QUTE AFFAIRS",
+				location: "",
 			},
 		],
 	};
 
-	const activeMonth = "November";
+	const activeMonth = "Januar";
 
 	// 2040 x 2700
 	const exportPixelRatio = 2;
@@ -36,12 +49,13 @@
 	//const exportPixelRatio = 1;
 
 	// symbol shown between NEU and BAU in the header (see $lib/neubauSymbols for the available ones)
-	const neubauSymbol = "\u{263B}"; // ☂
+	const neubauSymbol = "\u{231B}"; // Stern
 	// const neubauSymbol = "\u{21BB}"; // ↻
 
 	const events = programData[activeMonth] || [];
 	const currentYear = new Date().getFullYear();
-	const years = [currentYear, currentYear - 1];
+	// const years = [currentYear, currentYear - 1];
+	const years = [currentYear + 1, currentYear];
 
 	let localDarkMode = $state(false);
 	let localHue = $state(210);
@@ -213,6 +227,14 @@
 									<span class="text-4xl font-medium whitespace-pre tabular-nums">
 										{event.date}
 									</span>
+									<div class="flex flex-1 justify-end px-6">
+										{#if event.location}
+											<span
+												class="border-2 border-(--text-color) px-3 py-1 text-2xl font-medium whitespace-pre">
+												{event.location}
+											</span>
+										{/if}
+									</div>
 									<span class="text-4xl leading-tight font-medium whitespace-pre">
 										{event.title}
 									</span>
@@ -224,7 +246,7 @@
 										</span>
 									</div>
 									{#if event.subtitle}
-										<span class="text-3xl whitespace-pre tabular-nums opacity-85">
+										<span class="text-2xl whitespace-pre tabular-nums opacity-85">
 											{event.subtitle}
 										</span>
 									{/if}
